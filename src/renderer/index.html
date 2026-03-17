@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICONET REPORTS</title>
+
+    <!-- Fuente Raleway -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- SIDEBAR IZQUIERDO -->
+        <aside class="sidebar">
+            <!-- LOGO + NOMBRE -->
+            <div class="logo-area">
+                <div class="logo-wrapper">
+                    <img src="./assets/LOGO_ICONET.png" alt="ICONET" />
+                </div>
+                <div class="user-name">ICONET REPORTS</div>
+            </div>
+
+            <!-- FILTROS -->
+            <section class="sidebar-filters">
+                <h2 class="sidebar-filters-title">Filtros</h2>
+
+                <form class="filters-form">
+                    <!-- Tipo de métrica = mode -->
+                    <div class="form-group">
+                        <label for="mode">Tipo de métrica</label>
+                        <select id="mode" class="field-control">
+              <option value="group">Por Grupo</option>
+              <option value="user">Por Técnico</option>
+            </select>
+                    </div>
+
+                    <!-- Usuario / Grupo = idSelect -->
+                    <div class="form-group">
+                        <label id="label-id" for="idSelect">Grupo</label>
+                        <select id="idSelect" class="field-control"></select>
+                    </div>
+
+                    <!-- Categoría = categorySelect -->
+                    <div class="form-group">
+                        <label for="categorySelect">Categoría</label>
+                        <select id="categorySelect" class="field-control">
+              <option value="">(Todas)</option>
+            </select>
+                    </div>
+
+                    <!-- Status = statusSelect -->
+                    <div class="form-group">
+                        <label for="statusSelect">Status</label>
+                        <select id="statusSelect" class="field-control">
+              <option value="">TODOS</option>
+              <option value="1">1 New</option>
+              <option value="2">2 Processing (Assigned)</option>
+              <option value="3">3 Processing (Planned)</option>
+              <option value="4">4 Pending</option>
+              <option value="5">5 Solved</option>
+              <option value="6">6 Closed</option>
+            </select>
+                    </div>
+
+                    <!-- Fechas = date_from / date_to (calendario anterior) -->
+                    <div class="form-group">
+                        <label for="date_from">Desde</label>
+                        <input id="date_from" type="date" class="field-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date_to">Hasta (exclusivo)</label>
+                        <input id="date_to" type="date" class="field-control">
+                    </div>
+
+                    <!-- Tipo de gráfica = chartType -->
+                    <div class="form-group">
+                        <label for="chartType">Tipo de gráfica</label>
+                        <select id="chartType" class="field-control">
+              <option value="bar">Barras</option>
+              <option value="line">Líneas</option>
+              <option value="pie">Pastel</option>
+              <option value="heatmap">Heatmap</option>
+            </select>
+                    </div>
+
+                    <!-- Botón principal -->
+                    <button type="button" id="btnQuery" class="btn-primary">Consultar</button>
+
+                    <!-- Botones ocultos para CSV / Excel (la lógica sigue funcionando) -->
+                    <button type="button" id="btnExportCSV" class="hidden-export">CSV</button>
+                    <button type="button" id="btnExportXLSX" class="hidden-export">Excel</button>
+                </form>
+            </section>
+
+            <div class="sidebar-footer">
+                v1.0 · BCR
+            </div>
+        </aside>
+
+        <!-- PANEL PRINCIPAL -->
+        <div class="main">
+            <!-- TOP BAR: título + exportar PDF + campana -->
+            <header class="topbar">
+                <h1 class="page-title">Gráficas en tiempo real</h1>
+
+                <div class="topbar-actions">
+                    <!-- este id lo usa renderer.js -->
+                    <button id="btnExportPDF" class="btn-export">Exportar PDF</button>
+
+                    <button id="btnCompare" class="iconBtn" title="Comparativos">  
+            💱
+            <span class="bell-dot"></span>
+          </button>
+                </div>
+            </header>
+
+            <!-- CONTENIDO -->
+            <main class="content">
+                <section class="main-panel">
+                    <!-- CARD DE GRÁFICA -->
+                    <article class="card card-chart">
+                        <header class="card-header">
+                            <h2>Visualización de datos</h2>
+                            <p>Gráfica provisional (a sustituir por Matplotlib).</p>
+                        </header>
+                        <div class="card-body">
+                            <div class="chart-placeholder" id="chartWrap">
+                                <!-- renderer.js setea este src con base64 -->
+                                <img id="chart" alt="Gráfico de productividad" />
+                                <span class="chart-placeholder-text">
+                  
+                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD DE TABLA -->
+                    <article class="card card-table">
+                        <header class="card-header">
+                            <h2>Detalle de resultados</h2>
+                            <p>Tabla provisional con datos de ejemplo.</p>
+                        </header>
+                        <div class="card-body table-body" id="tableWrap">
+                            <table id="dataTable" class="data-table"></table>
+                        </div>
+                        <div id="error" class="error hidden"></div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

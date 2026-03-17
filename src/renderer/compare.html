@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICONET REPORTS · Comparativos</title>
+    <link rel="stylesheet" href="compare.css" />
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <div class="title">
+                <h1>Comparativos de rendimiento</h1>
+                <p>Comparación por usuario según el rango y filtros seleccionados.</p>
+            </div>
+
+            <div class="actions">
+                <button id="btnConsult" class="btn primary">Consultar</button>
+                <button id="btnExportPDF" class="btn">Exportar PDF</button>
+            </div>
+        </header>
+
+        <section class="filters">
+            <div class="field">
+                <label>Desde</label>
+                <input id="date_from" type="date" />
+            </div>
+
+            <div class="field">
+                <label>Hasta (exclusivo)</label>
+                <input id="date_to" type="date" />
+            </div>
+
+            <div class="field">
+                <label>Status</label>
+                <select id="statusSelect">
+          <option value="">TODOS</option>
+          <option value="5">Resuelto (5)</option>
+          <option value="6">Cerrado (6)</option>
+        </select>
+            </div>
+
+            <div class="field wide">
+                <label>Usuarios a comparar</label>
+                <select id="usersSelect" multiple></select>
+                <small>Ctrl + clic para seleccionar varios.</small>
+            </div>
+        </section>
+
+        <section class="tabs">
+            <button class="tab active" data-tab="glpi">Tickets GLPI</button>
+            <button class="tab" data-tab="bit">Bitácoras (TISO)</button>
+            <button class="tab" data-tab="eval">Evaluaciones (TISO)</button>
+            <button class="tab" data-tab="global">Global (TISO/ADFI)</button>
+        </section>
+
+        <!-- GLPI -->
+        <section class="panel active" id="panel-glpi">
+            <div class="panelHeader">Dashboard GLPI</div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Gráfica</h3>
+                    <div class="chartBox">
+                        <img id="chartGlpi" alt="Gráfica GLPI" />
+                    </div>
+                    <small>Tickets cerrados (GLPI normal: excluye Bitácoras y Evaluaciones).</small>
+                </div>
+
+                <div class="card">
+                    <h3>Tabla</h3>
+                    <table id="tblGlpi"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIT -->
+        <section class="panel" id="panel-bit">
+            <div class="panelHeader">Dashboard Bitácoras</div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Categorías Bitácora</h3>
+                    <select id="bitCats" multiple></select>
+                    <small>Selecciona BITACORA_ASPEL, BITACORA_SOPORTE y BITACORA SITIO.</small>
+                </div>
+
+                <div class="card">
+                    <h3>Gráfica</h3>
+                    <div class="chartBox">
+                        <img id="chartBit" alt="Gráfica Bitácoras" />
+                    </div>
+                    <small>Tickets cerrados por bitácora (categorías seleccionadas).</small>
+                </div>
+
+                <div class="card full">
+                    <h3>Tabla</h3>
+                    <table id="tblBit"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVAL -->
+        <section class="panel" id="panel-eval">
+            <div class="panelHeader">Dashboard Evaluaciones</div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Gráfica</h3>
+                    <div class="chartBox">
+                        <img id="chartEval" alt="Gráfica Evaluaciones" />
+                    </div>
+                    <small>Promedio general (0..100) para el periodo más reciente detectado.</small>
+                </div>
+
+                <div class="card full">
+                    <h3>Tabla</h3>
+                    <table id="tblEval"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOBAL -->
+        <section class="panel" id="panel-global">
+            <div class="panelHeader">Dashboard Global</div>
+            <p class="hint">
+                Ponderación inicial: GLPI 50% · Bitácoras 30% · Evaluaciones 20%.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Gráfica</h3>
+                    <div class="chartBox">
+                        <img id="chartGlobal" alt="Gráfica Global" />
+                    </div>
+                    <small>Score global (normalizado por el máximo del grupo consultado).</small>
+                </div>
+
+                <div class="card">
+                    <h3>Tabla</h3>
+                    <table id="tblGlobal"></table>
+                </div>
+            </div>
+        </section>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="compare.js"></script>
+</body>
+
+</html>

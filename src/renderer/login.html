@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICONET Reports - Login</title>
+    <link rel="stylesheet" href="./login.css" />
+</head>
+
+<body>
+    <div class="login-shell">
+        <!-- Panel izquierdo -->
+        <section class="left">
+            <div class="left-inner">
+                <!-- Zona de logo (FONDO BLANCO) -->
+                <div class="brand-logo-wrap">
+                    <!-- Pon aquí tu logo real (PNG/SVG). Ejemplo: logo-iconet.png -->
+                    <img class="brand-logo" src="./assets/LOGO_ICONET.png" alt="ICONET" />
+                </div>
+
+                <!-- Marca / texto (REACOMODADO) -->
+                <div class="brand-title">
+                    <div class="brand-name">ICONET REPORTS</div>
+                    <div class="brand-sub">ACCESO RESTRINGIDO </div>
+                </div>
+
+                <h1 class="hello">HOLA,<br/>BIENVENIDO</h1>
+
+                <p class="desc">
+                    REPORTES DINÁMICOS DE PRODUCTIVIDAD.
+                </p>
+
+                <div class="chips">
+                    <span class="chip">Login local</span>
+                    <span class="chip">Roles por área</span>
+                </div>
+
+                <div class="security-note">
+                    Si no tienes usuario, solicita alta con ADFI.
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel derecho -->
+        <section class="right">
+            <div class="card">
+                <h2 class="card-title">Iniciar sesión</h2>
+                <p class="card-sub">Ingresa tu usuario y contraseña</p>
+
+                <form id="loginForm" class="form">
+                    <label class="lbl" for="username">Usuario</label>
+                    <input id="username" name="username" type="text" autocomplete="username" />
+
+                    <label class="lbl" for="password">Contraseña</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" />
+
+                    <div class="actions">
+                        <button type="submit" class="btn-primary">Entrar</button>
+                        <button type="button" id="btnHelp" class="btn-ghost">Ayuda</button>
+                    </div>
+
+                    <div id="errorBox" class="error" aria-live="polite"></div>
+
+                    <div class="divider"></div>
+
+                    <div class="footer">
+                        ¿Problemas de acceso? Solicita alta con ADFI.
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="./login.js"></script>
+</body>
+
+</html>

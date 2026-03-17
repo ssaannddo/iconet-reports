@@ -1,0 +1,270 @@
+:root {
+    /* Ajusta aquí tu paleta final */
+    --bg1: #0b1d37;
+    --bg2: #0a2b56;
+    --bg3: #0a3a78;
+    --ink: #0f172a;
+    --muted: #60708a;
+    --card: #ffffff;
+    --line: #e6eef8;
+    --btn1: #1b57b3;
+    --btn2: #12a0d6;
+    --chip: rgba(255, 255, 255, 0.10);
+    --chipLine: rgba(255, 255, 255, 0.18);
+    --radius: 22px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: #fff;
+    overflow: hidden;
+    /* pantalla completa sin scroll */
+}
+
+
+/* Contenedor full-screen */
+
+.login-shell {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: radial-gradient(1200px 800px at 70% 35%, rgba(18, 160, 214, .18), rgba(0, 0, 0, 0)), radial-gradient(900px 700px at 25% 40%, rgba(27, 87, 179, .22), rgba(0, 0, 0, 0)), linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+}
+
+
+/* Panel izquierdo */
+
+.left {
+    position: relative;
+    padding: 48px 54px;
+}
+
+.left-inner {
+    max-width: 620px;
+}
+
+
+/* Caja blanca para el logo */
+
+.brand-logo-wrap {
+    width: 420px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .16);
+    margin-bottom: 22px;
+}
+
+.brand-logo {
+    max-height: 80px;
+    max-width: 360px;
+    object-fit: contain;
+}
+
+
+/* Reacomodo de la marca (sin el cuadrito extra) */
+
+.brand-title {
+    margin-bottom: 36px;
+}
+
+.brand-name {
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: .2px;
+}
+
+.brand-sub {
+    margin-top: 6px;
+    opacity: .82;
+    font-size: 16px;
+}
+
+.hello {
+    margin: 18px 0 14px 0;
+    font-size: 76px;
+    line-height: .95;
+    letter-spacing: -1.6px;
+    font-weight: 900;
+}
+
+.desc {
+    margin: 0 0 26px 0;
+    font-size: 20px;
+    line-height: 1.45;
+    opacity: .92;
+    max-width: 560px;
+}
+
+.chips {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.chip {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--chip);
+    border: 1px solid var(--chipLine);
+    font-size: 14px;
+    color: rgba(255, 255, 255, .92);
+}
+
+.security-note {
+    margin-top: 18px;
+    font-size: 14px;
+    opacity: .88;
+}
+
+
+/* Panel derecho */
+
+.right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 52px;
+}
+
+.card {
+    width: min(560px, 92%);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px 44px;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 42px;
+    letter-spacing: -.6px;
+}
+
+.card-sub {
+    margin: 8px 0 26px 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lbl {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    outline: none;
+    font-size: 16px;
+    transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+input:focus {
+    border-color: rgba(27, 87, 179, .45);
+    box-shadow: 0 0 0 4px rgba(27, 87, 179, .16);
+}
+
+.actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    flex: 1;
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--btn1), var(--btn2));
+}
+
+.btn-primary:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    width: 120px;
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--btn1);
+    cursor: pointer;
+}
+
+.error {
+    min-height: 18px;
+    margin-top: 8px;
+    color: #c81e1e;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.divider {
+    margin: 18px 0 12px 0;
+    height: 1px;
+    background: var(--line);
+}
+
+.footer {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Responsive: en pantallas pequeñas apila */
+
+@media (max-width: 980px) {
+    body {
+        overflow: auto;
+    }
+    .login-shell {
+        grid-template-columns: 1fr;
+        overflow: auto;
+    }
+    .left {
+        padding: 34px 28px;
+    }
+    .right {
+        padding: 24px 16px 48px;
+    }
+    .hello {
+        font-size: 56px;
+    }
+    .brand-logo-wrap {
+        width: 100%;
+    }
+}
